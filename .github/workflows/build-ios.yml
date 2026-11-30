@@ -27,6 +27,9 @@ concurrency:
 jobs:
   build:
     runs-on: macos-latest
+    defaults:
+      run:
+        shell: bash   # يشمل pipefail: أي فشل في xcodebuild يوقف البناء
     timeout-minutes: 60
     env:
       BUILD_NUMBER: ${{ github.run_number }}
@@ -81,7 +84,9 @@ jobs:
           printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
           echo "ASC_KEY_PATH=$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
 
-      - name: Archive (signed automatically)
+      # الأرشيف بدون توقيع، والتوقيع يتم عند التصدير عبر «التوقيع السحابي» من Apple
+      # (لا يحتاج شهادات محلية ولا أجهزة مسجّلة)
+      - name: Archive
         if: env.HAS_APPLE == 'true'
         working-directory: ios/App
         env:
@@ -91,13 +96,12 @@ jobs:
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             MARKETING_VERSION="$VERSION_NAME" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             archive | tail -n 60
 
-      - name: Upload to TestFlight
+      - name: Sign (cloud) and upload to TestFlight
         if: env.HAS_APPLE == 'true'
         working-directory: ios/App
         env:
