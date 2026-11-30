@@ -4,7 +4,7 @@ window.APP_CONFIG = {
   "providers": [],
   "shareBase": "",
   "playUrl": "https://play.google.com/store/apps/details?id=com.yellowline.tasbih",
-  "appStoreUrl": "",
+  "appStoreUrl": "https://apps.apple.com/app/id6841129856",
   "privacyUrl": "",
   "version": "dev"
 };
