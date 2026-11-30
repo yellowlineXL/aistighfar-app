@@ -1,0 +1,129 @@
+# يبني نسخة الآيفون على أجهزة ماك سحابية من GitHub ويرفعها إلى TestFlight.
+#
+# يعمل تلقائياً بعد كل بناء لأندرويد، أو يدوياً من تبويب Actions.
+# بدون الأسرار أدناه: يتحقق فقط أن التطبيق يُبنى (بدون توقيع ولا رفع).
+#
+# الأسرار المطلوبة (Settings ← Secrets and variables ← Actions):
+#   APPLE_TEAM_ID     معرّف الفريق (10 حروف) من developer.apple.com ← Membership
+#   ASC_KEY_ID        Key ID لمفتاح App Store Connect API
+#   ASC_ISSUER_ID     Issuer ID (أعلى صفحة المفاتيح)
+#   ASC_KEY_P8        محتوى ملف AuthKey_XXXX.p8 كاملاً (من -----BEGIN إلى END-----)
+
+name: Build iOS App
+
+on:
+  workflow_run:
+    workflows: ["Build Android App"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      VERSION_NAME: 1.0.${{ github.run_number }}
+      HAS_APPLE: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.APPLE_TEAM_ID != '' }}
+
+    steps:
+      - name: Checkout (latest main, after unpacking)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Use latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run logic tests
+        run: TZ=Asia/Riyadh node tests/logic.test.js
+
+      - name: Configure
+        run: node scripts/configure.js
+
+      - name: Sync web code into iOS project
+        run: npx cap sync ios
+
+      - name: Check build (no signing) — when Apple secrets are missing
+        if: env.HAS_APPLE != 'true'
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          echo "::notice::✅ نسخة الآيفون تُبنى بنجاح. أضف أسرار Apple الأربعة ليتم التوقيع والرفع إلى TestFlight."
+
+      - name: Prepare App Store Connect key
+        if: env.HAS_APPLE == 'true'
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
+
+      - name: Archive (signed automatically)
+        if: env.HAS_APPLE == 'true'
+        working-directory: ios/App
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="$VERSION_NAME" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            archive | tail -n 60
+
+      - name: Upload to TestFlight
+        if: env.HAS_APPLE == 'true'
+        working-directory: ios/App
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            | tail -n 60
+          echo "::notice::✅ تم رفع النسخة ${VERSION_NAME} (${BUILD_NUMBER}) إلى App Store Connect. تظهر في TestFlight بعد المعالجة (10–30 دقيقة)."
+
+      - name: Remove key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"

@@ -1,0 +1,22 @@
+{
+  "appId": "com.yellowline.tasbih",
+  "appName": "مسبحة الاستغفار",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#e9f5e6",
+    "includePlugins": []
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tasbih",
+      "iconColor": "#2d5a27",
+      "sound": "astaghfar.wav"
+    }
+  },
+  "ios": {
+    "includePlugins": [],
+    "contentInset": "never",
+    "backgroundColor": "#e9f5e6",
+    "scheme": "Tasbih"
+  }
+}
