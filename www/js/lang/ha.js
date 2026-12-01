@@ -55,6 +55,7 @@ window.App.I18N.ha = {
   done: "An gama",
   widget_pin_toast: "Taɓa “Saka” a tagar da ta bayyana 📌",
   widget_manual_toast: "Danna allon gida ka riƙe → “Widgets” → “Carbin Istigfari”",
+  widget_manual_toast_ios: 'Danna allon gida na dogon lokaci → “Gyara” ko “+” → “Ƙara Widget” → nemi “مسبحة الاستغفار”',
 
   // ---- stats
   stats_dhikr_label: "Zikiri",

@@ -55,6 +55,7 @@ window.App.I18N.id = {
   done: 'Selesai',
   widget_pin_toast: 'Ketuk “Tambahkan” di jendela yang muncul 📌',
   widget_manual_toast: 'Tekan lama layar utama → “Widget” → “Tasbih Istigfar”',
+  widget_manual_toast_ios: 'Tekan lama layar utama → “Edit” atau “+” → “Tambah Widget” → cari “مسبحة الاستغفار”',
 
   // ---- stats
   stats_dhikr_label: 'Zikir',

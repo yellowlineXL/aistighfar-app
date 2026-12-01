@@ -55,6 +55,7 @@ window.App.I18N.en = {
   done: 'Done',
   widget_pin_toast: 'Tap “Add” in the window that appeared 📌',
   widget_manual_toast: 'Long-press your home screen → “Widgets” → “Istighfar Tasbih”',
+  widget_manual_toast_ios: 'Long-press your home screen → “Edit” or “+” → “Add Widget” → search “مسبحة الاستغفار”',
 
   // ---- stats
   stats_dhikr_label: 'Dhikr',

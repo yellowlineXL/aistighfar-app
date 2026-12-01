@@ -8,7 +8,8 @@
   const P = () => App.plugin('TasbihWidget');
   const REM_KEY = 'tasbih_widget_rem';
 
-  W.available = () => !!P();
+  W.supported = undefined; // iOS: الويدجت التفاعلي يحتاج iOS 17+
+  W.available = () => !!P() && W.supported !== false;
   W.installed = null; // عدد الويدجتات المضافة (يُحدَّث من info)
   W.canPin = false;
 
@@ -18,6 +19,7 @@
       const r = await P().info();
       W.installed = r.installed || 0;
       W.canPin = !!r.canPin;
+      if (r.supported !== undefined) W.supported = !!r.supported;
     } catch (e) {}
   };
 

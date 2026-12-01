@@ -55,6 +55,7 @@ window.App.I18N.tr = {
   done: 'Bitti',
   widget_pin_toast: 'Açılan pencerede “Ekle”ye dokun 📌',
   widget_manual_toast: 'Ana ekrana uzun bas → “Widget’lar” → “İstiğfar Tesbihi”',
+  widget_manual_toast_ios: 'Ana ekrana uzun basın → “Düzenle” veya “+” → “Widget Ekle” → “مسبحة الاستغفار” arayın',
 
   // ---- stats
   stats_dhikr_label: 'Zikir',

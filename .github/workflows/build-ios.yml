@@ -65,14 +65,13 @@ jobs:
       - name: Sync web code into iOS project
         run: npx cap sync ios
 
-      - name: Check build (no signing) — when Apple secrets are missing
-        if: env.HAS_APPLE != 'true'
+      - name: Compile check (simulator, no signing)
         working-directory: ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -n 40
-          echo "::notice::✅ نسخة الآيفون تُبنى بنجاح. أضف أسرار Apple الأربعة ليتم التوقيع والرفع إلى TestFlight."
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_STYLE=Automatic PROVISIONING_PROFILE_SPECIFIER="" build | tail -n 40
+          echo "::notice::✅ نسخة الآيفون (مع الويدجت) تُبنى بنجاح."
 
       - name: Prepare App Store Connect key
         if: env.HAS_APPLE == 'true'
@@ -84,24 +83,27 @@ jobs:
           printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
           echo "ASC_KEY_PATH=$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
 
-      # الأرشيف بدون توقيع، والتوقيع يتم عند التصدير عبر «التوقيع السحابي» من Apple
-      # (لا يحتاج شهادات محلية ولا أجهزة مسجّلة)
-      - name: Archive
+      # شهادة توزيع مؤقتة + ملفات تعريف للتطبيق والويدجت عبر App Store Connect API
+      - name: Create signing assets
         if: env.HAS_APPLE == 'true'
-        working-directory: ios/App
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography || python3 -m pip install --quiet pyjwt cryptography
+          python3 scripts/ios-signing.py setup
+
+      - name: Archive (signed)
+        if: env.HAS_APPLE == 'true'
+        working-directory: ios/App
+        run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
-            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             MARKETING_VERSION="$VERSION_NAME" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            archive | tail -n 60
+            archive | tail -n 80
 
-      - name: Sign (cloud) and upload to TestFlight
+      - name: Upload to TestFlight
         if: env.HAS_APPLE == 'true'
         working-directory: ios/App
         env:
@@ -116,17 +118,28 @@ jobs:
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>upload</string>
             <key>teamID</key><string>${TEAM_ID}</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict>
+              <key>com.yellowline.tasbih</key><string>Tasbih AppStore App</string>
+              <key>com.yellowline.tasbih.widget</key><string>Tasbih AppStore Widget</string>
+            </dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>uploadSymbols</key><true/>
           </dict></plist>
           EOF
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates \
             -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             | tail -n 60
           echo "::notice::✅ تم رفع النسخة ${VERSION_NAME} (${BUILD_NUMBER}) إلى App Store Connect. تظهر في TestFlight بعد المعالجة (10–30 دقيقة)."
+
+      - name: Revoke temporary certificate
+        if: always() && env.HAS_APPLE == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: python3 scripts/ios-signing.py cleanup || true
 
       - name: Remove key
         if: always()

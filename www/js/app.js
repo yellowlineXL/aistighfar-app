@@ -385,7 +385,7 @@
     if (await App.widget.requestPin()) {
       ui.toast(t('widget_pin_toast'), 4000);
     } else {
-      ui.toast(t('widget_manual_toast'), 6000);
+      ui.toast(t(App.isIOS() ? 'widget_manual_toast_ios' : 'widget_manual_toast'), 8000);
     }
   }
 

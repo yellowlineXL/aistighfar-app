@@ -52,6 +52,7 @@ window.App.I18N.ar = {
   done: 'تم',
   widget_pin_toast: 'اضغط «إضافة» في النافذة اللي ظهرت 📌',
   widget_manual_toast: 'اضغط مطولاً على الشاشة الرئيسية ← «الأدوات/Widgets» ← «مسبحة الاستغفار»',
+  widget_manual_toast_ios: 'اضغط مطوّلاً على الشاشة الرئيسية ← «تعديل» أو «+» ← «إضافة أداة» ← ابحث عن «مسبحة الاستغفار»',
 
   stats_dhikr_label: 'الذكر',
   stats_istighfar: 'الاستغفار',
