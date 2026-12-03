@@ -13,6 +13,7 @@ on:
       - 'store-listing/**'
       - 'scripts/asc-*.py'
       - '.github/workflows/store-*.yml'
+      - '.github/workflows/build-ios.yml'
   workflow_dispatch:
 
 permissions:
