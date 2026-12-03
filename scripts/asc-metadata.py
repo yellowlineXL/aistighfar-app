@@ -208,7 +208,7 @@ print("  done")
 
 # ---------- price: free ----------
 step("Price (free)")
-sched = call("GET", f"/v1/apps/{APP_ID}/appPriceSchedule", ok=(200, 404), soft=True)
+sched = call("GET", f"/v1/apps/{APP_ID}/appPriceSchedule/manualPrices?limit=1", ok=(200, 404), soft=True)
 if sched and sched.get("data"):
     print("  price schedule already set")
 else:
