@@ -42,9 +42,18 @@ def call(method, path, body=None, ok=(200, 201, 204), soft=False):
         msg = f"{method} {path} -> {r.status_code}: " + "; ".join(
             f"{e.get('title')}: {e.get('detail')}" for e in (r.json().get("errors", []) if r.text else []))
         if soft:
-            print("  ! " + msg); problems.append(msg); return None
+            print("  ! " + msg[:600]); problems.append(msg[:300]); return None
         sys.exit(msg)
     return r.json() if r.text else {}
+
+
+def clean(t):
+    """App Store text fields reject emoji and some Arabic presentation forms."""
+    import re
+    t = t.replace("✅", "•").replace("ﷺ", "صلى الله عليه وسلم").replace("﴿", "«").replace("﴾", "»")
+    t = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]", "", t)
+    t = re.sub(r" {2,}", " ", t).replace(" »", "»")
+    return "\n".join(l.strip() for l in t.split("\n"))
 
 
 def rel(t, i):
@@ -121,9 +130,10 @@ if ard:
     print("  current:", json.dumps(a, ensure_ascii=False))
     BOOL = {"gambling", "lootBox", "unrestrictedWebAccess", "messagingAndChat", "parentalControls",
             "ageAssurance", "userGeneratedContent", "advertising", "healthOrWellnessTopics",
-            "seventeenPlus", "gamblingAndContests"}
+            "seventeenPlus", "gamblingAndContests", "datingAndRelationships", "sharedLocation",
+            "socialMedia", "socialMediaAgeRestricted"}
     SKIP = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride",
-            "developerAgeRatingInfoUrl"}
+            "developerAgeRatingInfoUrl", "gracRatingClassificationNumber"}
     new = {}
     for k_, v in a.items():
         if k_ in SKIP:
@@ -131,18 +141,15 @@ if ard:
         new[k_] = False if (k_ in BOOL or isinstance(v, bool)) else "NONE"
     res = call("PATCH", f"/v1/ageRatingDeclarations/{ard['data']['id']}", {"data": {
         "type": "ageRatingDeclarations", "id": ard["data"]["id"], "attributes": new}}, soft=True)
-    if res is None:  # retry one attribute at a time
-        for k_, v in new.items():
-            call("PATCH", f"/v1/ageRatingDeclarations/{ard['data']['id']}", {"data": {
-                "type": "ageRatingDeclarations", "id": ard["data"]["id"], "attributes": {k_: v}}}, soft=True)
+    print("  4+ set" if res is not None else "  FAILED")
 
 # ---------- version text ----------
 step("Version text")
 vl = {l["attributes"]["locale"]: l for l in call("GET", f"/v1/appStoreVersions/{VID}/appStoreVersionLocalizations")["data"]}
 for k, loc in LOCALES.items():
     L = LIST["listings"][k]
-    attrs = {"description": L["description"], "keywords": L["keywords"],
-             "promotionalText": L["promotionalText"], "supportUrl": SITE + "support.html",
+    attrs = {"description": clean(L["description"]), "keywords": L["keywords"],
+             "promotionalText": clean(L["promotionalText"]), "supportUrl": SITE + "support.html",
              "marketingUrl": SITE + "i/"}
     if loc in vl:
         r = call("PATCH", f"/v1/appStoreVersionLocalizations/{vl[loc]['id']}", {"data": {
