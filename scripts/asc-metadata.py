@@ -39,8 +39,10 @@ def call(method, path, body=None, ok=(200, 201, 204), soft=False):
     S.headers["Authorization"] = "Bearer " + token()
     r = S.request(method, path if path.startswith("http") else API + path, json=body)
     if r.status_code not in ok:
+        errs = r.json().get("errors", []) if r.text else []
         msg = f"{method} {path} -> {r.status_code}: " + "; ".join(
-            f"{e.get('title')}: {e.get('detail')}" for e in (r.json().get("errors", []) if r.text else []))
+            f"{e.get('title')}: {e.get('detail')}" + (" " + json.dumps(e.get("meta"), ensure_ascii=False) if e.get("meta") else "")
+            for e in errs)
         if soft:
             print("  ! " + msg[:600]); problems.append(msg[:300]); return None
         sys.exit(msg)
@@ -236,11 +238,30 @@ else:
          "included": inc}, soft=True)
     print(f"  {len(terr)} territories")
 
+# ---------- exclude China mainland (needs extra government filings) ----------
+step("China mainland")
+avl = call("GET", f"/v1/apps/{APP_ID}/appAvailabilityV2", ok=(200, 404), soft=True)
+if avl and avl.get("data"):
+    url = f"/v2/appAvailabilities/{avl['data']['id']}/territoryAvailabilities?limit=200&include=territory"
+    tas = call("GET", url, soft=True) or {"data": []}
+    for ta in tas["data"]:
+        if ta["relationships"]["territory"]["data"]["id"] == "CHN":
+            if ta["attributes"].get("available"):
+                call("PATCH", f"/v1/territoryAvailabilities/{ta['id']}", {"data": {"type": "territoryAvailabilities",
+                     "id": ta["id"], "attributes": {"available": False}}}, soft=True)
+                print("  China mainland removed")
+            else:
+                print("  China mainland already off")
+
 # ---------- optional submit ----------
 if os.environ.get("SUBMIT") == "1":
     step("Submit for review")
-    sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
-               "attributes": {"platform": "IOS"}, "relationships": {"app": rel("apps", APP_ID)}}})["data"]
+    open_subs = call("GET", f"/v1/reviewSubmissions?filter[app]={APP_ID}&filter[state]=READY_FOR_REVIEW", soft=True)
+    if open_subs and open_subs.get("data"):
+        sub = open_subs["data"][0]
+    else:
+        sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
+                   "attributes": {"platform": "IOS"}, "relationships": {"app": rel("apps", APP_ID)}}})["data"]
     call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
         "reviewSubmission": rel("reviewSubmissions", sub["id"]),
         "appStoreVersion": rel("appStoreVersions", VID)}}})
