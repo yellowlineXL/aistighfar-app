@@ -192,12 +192,12 @@ for loc in dict.fromkeys(targets):
         print(f"  {loc}: {f} uploaded")
 
 # ---------- review details ----------
+REVIEW_NOTES = open(os.path.join(ROOT, "store-listing/app-review-notes.txt"), encoding="utf-8").read().strip()[:3990]
 step("Review contact")
 rd = call("GET", f"/v1/appStoreVersions/{VID}/appStoreReviewDetail", ok=(200, 404), soft=True)
 rattrs = {"contactFirstName": "Abdulrahman", "contactLastName": "Al Qahtani", "contactPhone": "+966501731758",
           "contactEmail": "info@yellowlinesa.com", "demoAccountRequired": False,
-          "notes": "No account or login is needed. All features work offline. The app collects no data. "
-                   "To test the widget: add the app's widget from the home screen widget gallery and tap it to count."}
+          "notes": REVIEW_NOTES}
 if rd and rd.get("data"):
     call("PATCH", f"/v1/appStoreReviewDetails/{rd['data']['id']}", {"data": {"type": "appStoreReviewDetails",
          "id": rd["data"]["id"], "attributes": rattrs}}, soft=True)
