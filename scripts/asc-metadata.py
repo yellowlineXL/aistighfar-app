@@ -19,7 +19,7 @@ APP_ID = os.environ.get("APP_ID", "6841129856")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIST = json.load(open(os.path.join(ROOT, "store-listing/app-store-listings.json"), encoding="utf-8"))
 SHOTS = os.path.join(ROOT, "store-listing/screenshots-store")
-SITE = "https://yellowlinexl.github.io/aistighfar-app/"
+SITE = "https://istighfar.yellowlinesa.com/"
 LOCALES = {"ar": "ar-SA", "en": "en-US", "id": "id", "tr": "tr"}
 problems = []
 
