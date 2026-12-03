@@ -1,0 +1,33 @@
+# يعبّي صفحة التطبيق في App Store Connect (النصوص، الصور، التصنيف، السعر...)
+# من store-listing/ عبر واجهة API. لا يرسل للمراجعة إلا إذا اخترت submit = yes.
+name: Store - App Store listing
+
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: "Submit for App Review after filling? (yes/no)"
+        default: "no"
+
+permissions:
+  contents: read
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyjwt cryptography requests
+      - name: Fill listing
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          SUBMIT: ${{ github.event.inputs.submit == 'yes' && '1' || '0' }}
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/key.p8"
+          ASC_KEY_PATH="$RUNNER_TEMP/key.p8" python scripts/asc-metadata.py
+          rm -f "$RUNNER_TEMP/key.p8"

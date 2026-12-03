@@ -8,6 +8,11 @@ name: Build Android App
 on:
   push:
     branches: [main]
+    paths-ignore:   # تعديل صفحات المتجر والموقع لا يحتاج بناء جديد
+      - 'docs/**'
+      - 'store-listing/**'
+      - 'scripts/asc-*.py'
+      - '.github/workflows/store-*.yml'
   workflow_dispatch:
 
 permissions:
