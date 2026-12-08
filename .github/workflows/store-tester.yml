@@ -1,0 +1,28 @@
+# يضيف مستخدم App Store Connect كمختبر داخلي في TestFlight
+name: Store - Add TestFlight tester
+on:
+  workflow_dispatch:
+    inputs:
+      email: {description: "Tester email (must be an App Store Connect user)", required: true}
+      first: {description: "First name", default: "Tester"}
+      last: {description: "Last name", default: ""}
+permissions: {contents: read}
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyjwt cryptography requests
+      - env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          TESTER_EMAIL: ${{ github.event.inputs.email }}
+          TESTER_FIRST: ${{ github.event.inputs.first }}
+          TESTER_LAST: ${{ github.event.inputs.last }}
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/key.p8"
+          ASC_KEY_PATH="$RUNNER_TEMP/key.p8" python scripts/asc-tester.py
+          rm -f "$RUNNER_TEMP/key.p8"
