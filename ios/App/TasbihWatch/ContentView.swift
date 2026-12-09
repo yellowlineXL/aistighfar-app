@@ -1,9 +1,22 @@
 import SwiftUI
 
-/// شاشة المسبحة: اضغط في أي مكان أو أدِر التاج الرقمي للتسبيح.
-/// في ساعات Apple Watch الحديثة: النقر المزدوج بالإصبعين يسبّح أيضاً.
+/// صفحتان: المسبحة، والإعدادات (اسحب لليسار).
 struct ContentView: View {
+    var body: some View {
+        TabView {
+            CounterView()
+            SettingsView()
+        }
+        .tabViewStyle(.page)
+        .environment(\.layoutDirection, .rightToLeft)
+    }
+}
+
+/// شاشة المسبحة: اضغط في أي مكان للتسبيح.
+/// «التسبيح بدون نظر» (اختياري من الإعدادات): التاج الرقمي والنقر المزدوج بالإصبعين.
+struct CounterView: View {
     @EnvironmentObject var model: WatchModel
+    @AppStorage("handsFree", store: UserDefaults(suiteName: WatchStore.appGroup)) private var handsFree = false
     @State private var crown: Double = 0
     @State private var lastStep = 0
     @Environment(\.scenePhase) private var phase
@@ -48,19 +61,54 @@ struct ContentView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .modifier(DoubleTapShortcut())
-        .focusable()
-        .digitalCrownRotation($crown, from: -1_000_000, through: 1_000_000, by: 1,
-                              sensitivity: .low, isContinuous: true, isHapticFeedbackEnabled: false)
+        .modifier(HandsFree(enabled: handsFree, crown: $crown))
         .onChange(of: crown) { _, value in
             let step = Int(value.rounded(.down))
-            if step > lastStep { model.tap(step - lastStep) }
+            if handsFree && step > lastStep { model.tap(step - lastStep) }
             lastStep = step
         }
         .onChange(of: phase) { _, p in
             if p == .active { model.refresh() }
         }
-        .environment(\.layoutDirection, .rightToLeft)
+    }
+}
+
+/// صفحة الإعدادات
+struct SettingsView: View {
+    @AppStorage("handsFree", store: UserDefaults(suiteName: WatchStore.appGroup)) private var handsFree = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 10) {
+                Toggle(isOn: $handsFree) {
+                    Text("التسبيح بدون نظر").font(.system(size: 15, weight: .semibold))
+                }
+                Text(handsFree
+                     ? "مفعّل: كل تكة في التاج الجانبي تسبيحة، والنقر المزدوج بالإصبعين يسبّح أيضاً."
+                     : "عند التفعيل: تسبّح بتدوير التاج الجانبي أو بالنقر المزدوج بالإصبعين بدون لمس الشاشة.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 4)
+        }
+    }
+}
+
+/// التاج الرقمي + النقر المزدوج — فقط إذا فعّلها المستخدم
+private struct HandsFree: ViewModifier {
+    let enabled: Bool
+    @Binding var crown: Double
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content
+                .modifier(DoubleTapShortcut())
+                .focusable()
+                .digitalCrownRotation($crown, from: -1_000_000, through: 1_000_000, by: 1,
+                                      sensitivity: .low, isContinuous: true, isHapticFeedbackEnabled: false)
+        } else {
+            content
+        }
     }
 }
 
