@@ -47,6 +47,14 @@ enum TasbihShared {
         return total()
     }
 
+    /// يضيف تسبيحات من خارج التطبيق (الساعة) ليوم معيّن
+    static func add(_ n: Int, day: String) {
+        guard n > 0 else { return }
+        var p = pending()
+        p[day, default: 0] += n
+        defaults.set(p, forKey: "pending")
+    }
+
     /// يعيد ضغطات الويدجت غير المستلمة ويمسحها (يستدعيه التطبيق).
     static func drain() -> [String: Int] {
         let p = pending()

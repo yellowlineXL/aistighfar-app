@@ -1,0 +1,76 @@
+import SwiftUI
+
+/// شاشة المسبحة: اضغط في أي مكان أو أدِر التاج الرقمي للتسبيح.
+/// في ساعات Apple Watch الحديثة: النقر المزدوج بالإصبعين يسبّح أيضاً.
+struct ContentView: View {
+    @EnvironmentObject var model: WatchModel
+    @State private var crown: Double = 0
+    @State private var lastStep = 0
+    @Environment(\.scenePhase) private var phase
+
+    private let green = Color(red: 0.36, green: 0.72, blue: 0.42)
+    private let gold = Color(red: 0.93, green: 0.76, blue: 0.36)
+
+    var body: some View {
+        Button {
+            model.tap()
+        } label: {
+            ZStack {
+                Circle()
+                    .stroke(green.opacity(0.22), lineWidth: 9)
+                Circle()
+                    .trim(from: 0, to: model.progress)
+                    .stroke(model.progress >= 1 ? gold : green,
+                            style: StrokeStyle(lineWidth: 9, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(.easeOut(duration: 0.25), value: model.progress)
+                VStack(spacing: 2) {
+                    Text(model.text)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(green)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                    Text(WatchStore.format(model.count))
+                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                        .animation(.snappy(duration: 0.15), value: model.count)
+                    Text(model.subtitle)
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7)
+                }
+                .padding(.horizontal, 14)
+            }
+            .padding(4)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .modifier(DoubleTapShortcut())
+        .focusable()
+        .digitalCrownRotation($crown, from: -1_000_000, through: 1_000_000, by: 1,
+                              sensitivity: .low, isContinuous: true, isHapticFeedbackEnabled: false)
+        .onChange(of: crown) { _, value in
+            let step = Int(value.rounded(.down))
+            if step > lastStep { model.tap(step - lastStep) }
+            lastStep = step
+        }
+        .onChange(of: phase) { _, p in
+            if p == .active { model.refresh() }
+        }
+        .environment(\.layoutDirection, .rightToLeft)
+    }
+}
+
+/// النقر المزدوج (Double Tap) في watchOS 11 وما بعده
+private struct DoubleTapShortcut: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(watchOS 11.0, *) {
+            content.handGestureShortcut(.primaryAction)
+        } else {
+            content
+        }
+    }
+}

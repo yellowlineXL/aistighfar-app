@@ -247,6 +247,14 @@
     if (++tapsSinceCheck >= 100) { tapsSinceCheck = 0; checkAchievements(); }
     if (c === 1) renderStreak();
     renderCounter(true);
+    pushSoon();
+  }
+
+  // تحديث الويدجت والساعة بعد التوقف عن التسبيح بثانيتين
+  let pushTimer = 0;
+  function pushSoon() {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => App.widget.push(), 2000);
   }
 
   function checkAchievements() {
@@ -874,6 +882,9 @@
     } else {
       document.addEventListener('visibilitychange', () => (document.visibilityState === 'hidden' ? onBackground() : onForeground()));
     }
+    // تسبيحات وصلت من الساعة والتطبيق مفتوح
+    const TW = App.plugin('TasbihWidget');
+    if (TW && TW.addListener) TW.addListener('external', () => onForeground());
     window.addEventListener('pagehide', App.saveNow);
     const LN = App.plugin('LocalNotifications');
     if (LN) LN.addListener('localNotificationActionPerformed', () => showTab('home'));

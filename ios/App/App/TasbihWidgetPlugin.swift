@@ -17,6 +17,15 @@ public class TasbihWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "openAppSettings", returnType: CAPPluginReturnPromise)
     ]
 
+    public override func load() {
+        NotificationCenter.default.addObserver(self, selector: #selector(externalChange),
+                                               name: .tasbihExternalChange, object: nil)
+    }
+
+    @objc private func externalChange() {
+        notifyListeners("external", data: [:])
+    }
+
     /// الويدجت التفاعلي (الضغط عليه) يحتاج iOS 17 أو أحدث.
     private var supported: Bool {
         if #available(iOS 17.0, *) { return true }
@@ -45,6 +54,7 @@ public class TasbihWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             tap: call.getString("labelTap")
         )
         WidgetCenter.shared.reloadTimelines(ofKind: TasbihShared.widgetKind)
+        WatchSync.shared.pushContext()
         call.resolve()
     }
 

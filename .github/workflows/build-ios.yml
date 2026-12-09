@@ -16,6 +16,11 @@ on:
     workflows: ["Build Android App"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      compile_only:
+        description: "Only check that it builds (no signing, no upload)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,7 +41,7 @@ jobs:
     env:
       BUILD_NUMBER: ${{ github.run_number }}
       VERSION_NAME: 1.0.${{ github.run_number }}
-      HAS_APPLE: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.APPLE_TEAM_ID != '' }}
+      HAS_APPLE: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.APPLE_TEAM_ID != '' && github.event.inputs.compile_only != 'true' }}
 
     steps:
       - name: Checkout (latest main, after unpacking)
@@ -71,9 +76,9 @@ jobs:
         working-directory: ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGN_STYLE=Automatic PROVISIONING_PROFILE_SPECIFIER="" build | tail -n 40
-          echo "::notice::✅ نسخة الآيفون (مع الويدجت) تُبنى بنجاح."
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGN_STYLE=Automatic PROVISIONING_PROFILE_SPECIFIER="" build | grep -E "error:|warning: .*Swift|BUILD (SUCCEEDED|FAILED)|\*\* " | tail -n 60
+          echo "::notice::✅ نسخة الآيفون (مع الويدجت والساعة) تُبنى بنجاح."
 
       - name: Prepare App Store Connect key
         if: env.HAS_APPLE == 'true'
@@ -125,6 +130,8 @@ jobs:
             <key>provisioningProfiles</key><dict>
               <key>com.yellowline.tasbih</key><string>Tasbih AppStore App</string>
               <key>com.yellowline.tasbih.widget</key><string>Tasbih AppStore Widget</string>
+              <key>com.yellowline.tasbih.watchkitapp</key><string>Tasbih AppStore Watch</string>
+              <key>com.yellowline.tasbih.watchkitapp.complication</key><string>Tasbih AppStore Complication</string>
             </dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>uploadSymbols</key><true/>

@@ -7,11 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		02E2CA9143C106F2B70AC6AC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B02E2D4F6A0F69F721ED0DEA /* WidgetKit.framework */; };
 		0C77F7F3F01572DBC44181CE /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DE7D252275A03F483AAA4C84 /* AppIntents.framework */; };
 		0D2570521AECAEB793840F6E /* TasbihShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 373576CCEF18CC7E0FA527F2 /* TasbihShared.swift */; };
+		1FE38846021B65BEE57BD055 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 24C3DDBC407B9521FCED9F2F /* Assets.xcassets */; };
+		29ED9791B4858A44A16918C5 /* WatchKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31AF4C4AAE8B8AF2066EC6A0 /* WatchKit.framework */; };
 		2BE547EB285975F1E853DD5B /* TasbihShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 373576CCEF18CC7E0FA527F2 /* TasbihShared.swift */; };
+		2C98B8D801A9688880E05E80 /* WatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C430E55F3D09A20CA512B65 /* WatchStore.swift */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		36E887552D4346AB1A09695B /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A4131D1326A038DDAD813D /* MainViewController.swift */; };
+		3B7D1550F5D980618ABBB2C4 /* TasbihWatchComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B3C9B2D023DA69FF3B5C906F /* TasbihWatchComplication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		42414BB1DFB6B4A23D8CDD35 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54D8B5DA3A5BAFA14E7D08EF /* ContentView.swift */; };
+		463D1EC47D4408006A840A79 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FDF9139BE1FA01595C6B1B95 /* Foundation.framework */; };
 		46D0CD2D4F519EF3698932A1 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 07F2C5C25132FA629623B3BF /* WidgetKit.framework */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
@@ -20,17 +27,35 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		5174009ACB24A0CE89540DCD /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 579ABEB59ABCB0F545A17753 /* WatchConnectivity.framework */; };
+		64003A6C9C01845A0763E313 /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCD9AB2C231CF14247F855C3 /* WatchSync.swift */; };
+		71049FEA35DD1DAEEA412F76 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E91460C6D794AB8029D3622B /* SwiftUI.framework */; };
+		7FDF7B2BD1FE03413C9867A4 /* TasbihWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39A70588B101C7446F4333B1 /* TasbihWatchApp.swift */; };
+		90C74CECDD0B5C7CE0F5001C /* TasbihComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8FC8A01AFE7F007BB3D6410 /* TasbihComplication.swift */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
+		9DEA31CAD74B836E0900E5B6 /* TasbihWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 858D3F2CBAD2E1F11F32B5E3 /* TasbihWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A1B2C3D40000000000000002 /* astaghfar.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000001 /* astaghfar.wav */; };
 		A1B2C3D40000000000000004 /* silence.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000003 /* silence.wav */; };
+		AB8F67E1977ABC5867FF535D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FDF9139BE1FA01595C6B1B95 /* Foundation.framework */; };
+		BF58F7644E642C1179AD1EF7 /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0074E2E623B17CFB1DA33E5 /* WatchConnectivity.framework */; };
 		C0E9B7441592C2A4283DD6AD /* TasbihWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9A7515E5452588A81BE10FAC /* TasbihWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D21ADE9A57AD546CADA2425C /* WatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C430E55F3D09A20CA512B65 /* WatchStore.swift */; };
+		DA0CF97818C51D234A59FAAB /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B02E2D4F6A0F69F721ED0DEA /* WidgetKit.framework */; };
 		E415D13FA11644FDECC48D4A /* TasbihWidgetPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1373D77CA4DE699EA029CC7 /* TasbihWidgetPlugin.swift */; };
 		E4C340C32E8580BC35BE3DC1 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28EE58890D8260BB7D4B1813 /* SwiftUI.framework */; };
+		E6C9356D07CDB6CDEC41AED6 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E91460C6D794AB8029D3622B /* SwiftUI.framework */; };
 		EF227E5EB619319C584F2E47 /* TasbihWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E185DD40F72F158589CD4AE /* TasbihWidget.swift */; };
 		F4418FAC14081835A1109BF0 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CB1A424F6F27ECD9637B01EC /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		092567A57C44280330E5074D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C76017192937ECFB3A3D8310;
+			remoteInfo = TasbihWatchComplication;
+		};
 		138A12784E938D65D5E8D624 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
@@ -38,9 +63,27 @@
 			remoteGlobalIDString = 7A107117672C603DE3817875;
 			remoteInfo = TasbihWidgetExtension;
 		};
+		1B8516208C44475039446114 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2869E6289D9B1582728DF9E8;
+			remoteInfo = TasbihWatch;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		495D512236211438833CCC60 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				9DEA31CAD74B836E0900E5B6 /* TasbihWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BF9802B2487391079D79CEA9 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -52,13 +95,29 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CDFF99D0CD1D53BD056AA1C7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3B7D1550F5D980618ABBB2C4 /* TasbihWatchComplication.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		07F2C5C25132FA629623B3BF /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
+		24C3DDBC407B9521FCED9F2F /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		28EE58890D8260BB7D4B1813 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
+		2C430E55F3D09A20CA512B65 /* WatchStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchStore.swift; sourceTree = "<group>"; };
+		2FA10B0513D176EB91A76053 /* TasbihWatch.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = TasbihWatch.entitlements; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		31AF4C4AAE8B8AF2066EC6A0 /* WatchKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchKit.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/WatchKit.framework; sourceTree = DEVELOPER_DIR; };
 		373576CCEF18CC7E0FA527F2 /* TasbihShared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TasbihShared.swift; sourceTree = "<group>"; };
+		39A70588B101C7446F4333B1 /* TasbihWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TasbihWatchApp.swift; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		504EC3071FED79650016851F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -67,7 +126,12 @@
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		54D8B5DA3A5BAFA14E7D08EF /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		579ABEB59ABCB0F545A17753 /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/WatchConnectivity.framework; sourceTree = DEVELOPER_DIR; };
+		858D3F2CBAD2E1F11F32B5E3 /* TasbihWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = TasbihWatch.app; path = TasbihWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8E185DD40F72F158589CD4AE /* TasbihWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TasbihWidget.swift; sourceTree = "<group>"; };
+		950D45D4DCE8CF873F27BB72 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		957C187DC45141C981648505 /* TasbihWatchComplication.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = TasbihWatchComplication.entitlements; sourceTree = "<group>"; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		9A7515E5452588A81BE10FAC /* TasbihWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; name = TasbihWidgetExtension.appex; path = TasbihWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -75,14 +139,32 @@
 		A1373D77CA4DE699EA029CC7 /* TasbihWidgetPlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TasbihWidgetPlugin.swift; sourceTree = "<group>"; };
 		A1B2C3D40000000000000001 /* astaghfar.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = astaghfar.wav; sourceTree = "<group>"; };
 		A1B2C3D40000000000000003 /* silence.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = silence.wav; sourceTree = "<group>"; };
+		A8FA867D4D663DE8FFC38D2B /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B02E2D4F6A0F69F721ED0DEA /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
+		B3C9B2D023DA69FF3B5C906F /* TasbihWatchComplication.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; name = TasbihWatchComplication.appex; path = TasbihWatchComplication.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B4A4131D1326A038DDAD813D /* MainViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		C0074E2E623B17CFB1DA33E5 /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/WatchConnectivity.framework; sourceTree = DEVELOPER_DIR; };
 		CB1A424F6F27ECD9637B01EC /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		DE7D252275A03F483AAA4C84 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/AppIntents.framework; sourceTree = DEVELOPER_DIR; };
+		E91460C6D794AB8029D3622B /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
 		F4C3EE5C7968887EF204A5BF /* App.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		F6757EFA61EF0998CC638075 /* TasbihWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = TasbihWidget.entitlements; sourceTree = "<group>"; };
+		F8FC8A01AFE7F007BB3D6410 /* TasbihComplication.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TasbihComplication.swift; sourceTree = "<group>"; };
+		FCD9AB2C231CF14247F855C3 /* WatchSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchSync.swift; sourceTree = "<group>"; };
+		FDF9139BE1FA01595C6B1B95 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		0BD22F209D42B9DD266A2170 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				463D1EC47D4408006A840A79 /* Foundation.framework in Frameworks */,
+				E6C9356D07CDB6CDEC41AED6 /* SwiftUI.framework in Frameworks */,
+				DA0CF97818C51D234A59FAAB /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		307BF01CEE3D2478A5AB65F1 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -99,6 +181,19 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */,
+				5174009ACB24A0CE89540DCD /* WatchConnectivity.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B9CD80CA2613E12A515E665A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB8F67E1977ABC5867FF535D /* Foundation.framework in Frameworks */,
+				71049FEA35DD1DAEEA412F76 /* SwiftUI.framework in Frameworks */,
+				29ED9791B4858A44A16918C5 /* WatchKit.framework in Frameworks */,
+				BF58F7644E642C1179AD1EF7 /* WatchConnectivity.framework in Frameworks */,
+				02E2CA9143C106F2B70AC6AC /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +207,7 @@
 				07F2C5C25132FA629623B3BF /* WidgetKit.framework */,
 				28EE58890D8260BB7D4B1813 /* SwiftUI.framework */,
 				DE7D252275A03F483AAA4C84 /* AppIntents.framework */,
+				579ABEB59ABCB0F545A17753 /* WatchConnectivity.framework */,
 			);
 			name = iOS;
 			sourceTree = "<group>";
@@ -134,6 +230,8 @@
 				306BD3251C6E59AC1B20AA37 /* Shared */,
 				98DC6EA187C0340A3E73327D /* TasbihWidget */,
 				8E2FFDE1B552E4558F0E1062 /* Frameworks */,
+				E9C82E50B3D7A80E7D2DFF92 /* TasbihWatch */,
+				F31B7D7FD9F4F2975A6BE419 /* TasbihWatchComplication */,
 			);
 			sourceTree = "<group>";
 		};
@@ -142,6 +240,8 @@
 			children = (
 				504EC3041FED79650016851F /* App.app */,
 				9A7515E5452588A81BE10FAC /* TasbihWidgetExtension.appex */,
+				858D3F2CBAD2E1F11F32B5E3 /* TasbihWatch.app */,
+				B3C9B2D023DA69FF3B5C906F /* TasbihWatchComplication.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -163,6 +263,7 @@
 				A1373D77CA4DE699EA029CC7 /* TasbihWidgetPlugin.swift */,
 				B4A4131D1326A038DDAD813D /* MainViewController.swift */,
 				F4C3EE5C7968887EF204A5BF /* App.entitlements */,
+				FCD9AB2C231CF14247F855C3 /* WatchSync.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -171,6 +272,7 @@
 			isa = PBXGroup;
 			children = (
 				28FC8788973DD3236BE6B398 /* iOS */,
+				D934CC701AFDC21B98F871A3 /* watchOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -186,9 +288,65 @@
 			path = TasbihWidget;
 			sourceTree = "<group>";
 		};
+		D934CC701AFDC21B98F871A3 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				FDF9139BE1FA01595C6B1B95 /* Foundation.framework */,
+				E91460C6D794AB8029D3622B /* SwiftUI.framework */,
+				31AF4C4AAE8B8AF2066EC6A0 /* WatchKit.framework */,
+				C0074E2E623B17CFB1DA33E5 /* WatchConnectivity.framework */,
+				B02E2D4F6A0F69F721ED0DEA /* WidgetKit.framework */,
+			);
+			name = watchOS;
+			sourceTree = "<group>";
+		};
+		E9C82E50B3D7A80E7D2DFF92 /* TasbihWatch */ = {
+			isa = PBXGroup;
+			children = (
+				2C430E55F3D09A20CA512B65 /* WatchStore.swift */,
+				39A70588B101C7446F4333B1 /* TasbihWatchApp.swift */,
+				54D8B5DA3A5BAFA14E7D08EF /* ContentView.swift */,
+				24C3DDBC407B9521FCED9F2F /* Assets.xcassets */,
+				950D45D4DCE8CF873F27BB72 /* Info.plist */,
+				2FA10B0513D176EB91A76053 /* TasbihWatch.entitlements */,
+			);
+			name = TasbihWatch;
+			path = TasbihWatch;
+			sourceTree = "<group>";
+		};
+		F31B7D7FD9F4F2975A6BE419 /* TasbihWatchComplication */ = {
+			isa = PBXGroup;
+			children = (
+				F8FC8A01AFE7F007BB3D6410 /* TasbihComplication.swift */,
+				A8FA867D4D663DE8FFC38D2B /* Info.plist */,
+				957C187DC45141C981648505 /* TasbihWatchComplication.entitlements */,
+			);
+			name = TasbihWatchComplication;
+			path = TasbihWatchComplication;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2869E6289D9B1582728DF9E8 /* TasbihWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0739B444F9F5A845C2617259 /* Build configuration list for PBXNativeTarget "TasbihWatch" */;
+			buildPhases = (
+				28828B48905A3BDB7049F345 /* Sources */,
+				B9CD80CA2613E12A515E665A /* Frameworks */,
+				9BD62240190A55CB88F75A15 /* Resources */,
+				CDFF99D0CD1D53BD056AA1C7 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E3CC3667E9E367D6BBFD4438 /* PBXTargetDependency */,
+			);
+			name = TasbihWatch;
+			productName = TasbihWatch;
+			productReference = 858D3F2CBAD2E1F11F32B5E3 /* TasbihWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		504EC3031FED79650016851F /* App */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 504EC3161FED79650016851F /* Build configuration list for PBXNativeTarget "App" */;
@@ -197,11 +355,13 @@
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
 				BF9802B2487391079D79CEA9 /* Embed Foundation Extensions */,
+				495D512236211438833CCC60 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				A8F8D14C629A5BA5CBED4A46 /* PBXTargetDependency */,
+				ACD7E122C0E939DA79252D05 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -226,6 +386,23 @@
 			name = TasbihWidgetExtension;
 			productName = TasbihWidgetExtension;
 			productReference = 9A7515E5452588A81BE10FAC /* TasbihWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C76017192937ECFB3A3D8310 /* TasbihWatchComplication */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C883024B26ED2539F84C653D /* Build configuration list for PBXNativeTarget "TasbihWatchComplication" */;
+			buildPhases = (
+				046007C4697EBDEB969B7334 /* Sources */,
+				0BD22F209D42B9DD266A2170 /* Frameworks */,
+				B07F85E1800D61FC604A38C4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TasbihWatchComplication;
+			productName = TasbihWatchComplication;
+			productReference = B3C9B2D023DA69FF3B5C906F /* TasbihWatchComplication.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -262,6 +439,8 @@
 			targets = (
 				504EC3031FED79650016851F /* App */,
 				7A107117672C603DE3817875 /* TasbihWidgetExtension */,
+				2869E6289D9B1582728DF9E8 /* TasbihWatch */,
+				C76017192937ECFB3A3D8310 /* TasbihWatchComplication */,
 			);
 		};
 /* End PBXProject section */
@@ -282,6 +461,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9BD62240190A55CB88F75A15 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FE38846021B65BEE57BD055 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B07F85E1800D61FC604A38C4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CBFCD508528D8D83EC8DBCF1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -292,6 +486,25 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		046007C4697EBDEB969B7334 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90C74CECDD0B5C7CE0F5001C /* TasbihComplication.swift in Sources */,
+				2C98B8D801A9688880E05E80 /* WatchStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		28828B48905A3BDB7049F345 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D21ADE9A57AD546CADA2425C /* WatchStore.swift in Sources */,
+				7FDF7B2BD1FE03413C9867A4 /* TasbihWatchApp.swift in Sources */,
+				42414BB1DFB6B4A23D8CDD35 /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3001FED79650016851F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -301,6 +514,7 @@
 				E415D13FA11644FDECC48D4A /* TasbihWidgetPlugin.swift in Sources */,
 				36E887552D4346AB1A09695B /* MainViewController.swift in Sources */,
 				2BE547EB285975F1E853DD5B /* TasbihShared.swift in Sources */,
+				64003A6C9C01845A0763E313 /* WatchSync.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -321,6 +535,18 @@
 			name = TasbihWidgetExtension;
 			target = 7A107117672C603DE3817875 /* TasbihWidgetExtension */;
 			targetProxy = 138A12784E938D65D5E8D624 /* PBXContainerItemProxy */;
+		};
+		ACD7E122C0E939DA79252D05 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TasbihWatch;
+			target = 2869E6289D9B1582728DF9E8 /* TasbihWatch */;
+			targetProxy = 1B8516208C44475039446114 /* PBXContainerItemProxy */;
+		};
+		E3CC3667E9E367D6BBFD4438 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TasbihWatchComplication;
+			target = C76017192937ECFB3A3D8310 /* TasbihWatchComplication */;
+			targetProxy = 092567A57C44280330E5074D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -370,6 +596,36 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
+		};
+		32D79D4601E6442222D0B106 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = TasbihWatchComplication/TasbihWatchComplication.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZP6255LFDS;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TasbihWatchComplication/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yellowline.tasbih.watchkitapp.complication;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "Tasbih AppStore Complication";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
 		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -530,6 +786,33 @@
 			};
 			name = Release;
 		};
+		6F3263CB270772D786891A9A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = TasbihWatchComplication/TasbihWatchComplication.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZP6255LFDS;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TasbihWatchComplication/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yellowline.tasbih.watchkitapp.complication;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
 		737DECBA4B776C9611443638 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -560,9 +843,79 @@
 			};
 			name = Release;
 		};
+		89DD0DADA62FA48D3885A9FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TasbihWatch/TasbihWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZP6255LFDS;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TasbihWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yellowline.tasbih.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		90ECE0C5F5FEAACAADD5FC96 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TasbihWatch/TasbihWatch.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZP6255LFDS;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TasbihWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yellowline.tasbih.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "Tasbih AppStore Watch";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0739B444F9F5A845C2617259 /* Build configuration list for PBXNativeTarget "TasbihWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90ECE0C5F5FEAACAADD5FC96 /* Release */,
+				89DD0DADA62FA48D3885A9FC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -577,6 +930,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C883024B26ED2539F84C653D /* Build configuration list for PBXNativeTarget "TasbihWatchComplication" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32D79D4601E6442222D0B106 /* Release */,
+				6F3263CB270772D786891A9A /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -6,7 +6,7 @@
 
 المتغيرات: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, TEAM_ID, RUNNER_TEMP
 شرط لمرة واحدة في developer.apple.com: مجموعة التطبيقات group.com.yellowline.tasbih
-مربوطة بالمعرّفين com.yellowline.tasbih و com.yellowline.tasbih.widget.
+مربوطة بكل المعرّفات في TARGETS (التطبيق، الويدجت، الساعة، تعقيدة الساعة).
 """
 import base64
 import json
@@ -30,6 +30,8 @@ API = "https://api.appstoreconnect.apple.com/v1"
 TARGETS = {
     "com.yellowline.tasbih": ("Tasbih App", "Tasbih AppStore App"),
     "com.yellowline.tasbih.widget": ("Tasbih Widget", "Tasbih AppStore Widget"),
+    "com.yellowline.tasbih.watchkitapp": ("Tasbih Watch", "Tasbih AppStore Watch"),
+    "com.yellowline.tasbih.watchkitapp.complication": ("Tasbih Watch Complication", "Tasbih AppStore Complication"),
 }
 TMP = os.environ.get("RUNNER_TEMP", "/tmp")
 STATE = os.path.join(TMP, "ios-signing.json")
