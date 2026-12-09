@@ -1,0 +1,31 @@
+# مسبحة الاستغفار (Istighfar Tasbih)
+
+> Free, ad-free Islamic dhikr counter app for counting istighfar ("Astaghfirullah") and other adhkar, with a daily goal, reminders with an "Astaghfirullah" voice, statistics and a home-screen widget. Works offline, no account, collects no data. Made by yellowline (MURTAKAZ COMPANY FOR TRADING), Jeddah, Saudi Arabia.
+
+## Download
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.yellowline.tasbih): package com.yellowline.tasbih
+- [HUAWEI AppGallery](https://appgallery.huawei.com/app/C120073693)
+- App Store (iPhone): coming soon
+
+## Key facts
+- Price: free, no ads, no subscriptions, no in-app purchases
+- Platforms: Android, HarmonyOS/Huawei, iOS (coming soon)
+- Languages: Arabic (main), English, Indonesian, Turkish, Urdu, Bengali, Persian, Hausa
+- Privacy: no data collected; everything stays on the device
+- Category: Lifestyle / Islamic dhikr counter (tasbih, misbaha, sebha)
+
+## Features
+- One-tap istighfar and tasbih counter with 9 adhkar (Astaghfirullah, SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar, salawat on the Prophet and more)
+- Adjustable daily goal (100, 500, 1000 or custom) that suggests raising or easing the goal based on consistency
+- Reminders: fixed times or every 5 to 60 minutes, after prayers by city (no location permission), quiet hours, voice / vibration / silent
+- Statistics: daily, weekly, monthly, yearly, streaks, 12 badges, weekly Friday summary
+- Home-screen widget to count without opening the app
+- Virtues of istighfar and Sayyid al-Istighfar with Quran verses and authentic hadith
+
+## Pages
+- [Home](https://istighfar.yellowlinesa.com/): app overview and FAQ (Arabic + English)
+- [Privacy policy](https://istighfar.yellowlinesa.com/privacy.html)
+- [Support](https://istighfar.yellowlinesa.com/support.html): contact details
+
+## Publisher
+- yellowline: https://yellowlinesa.com/

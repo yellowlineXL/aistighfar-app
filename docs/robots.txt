@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /i/
+
+Sitemap: https://istighfar.yellowlinesa.com/sitemap.xml
