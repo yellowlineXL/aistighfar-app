@@ -21,6 +21,10 @@ on:
         description: "Only check that it builds (no signing, no upload)"
         type: boolean
         default: false
+      runner:
+        description: "macOS runner label"
+        type: string
+        default: macos-latest
 
 permissions:
   contents: read
@@ -33,7 +37,7 @@ jobs:
   build:
     # لا يبني إذا فشل بناء أندرويد أو أُلغي (يوفّر دقائق أجهزة ماك)
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
-    runs-on: macos-latest
+    runs-on: ${{ github.event.inputs.runner || 'macos-latest' }}
     defaults:
       run:
         shell: bash   # يشمل pipefail: أي فشل في xcodebuild يوقف البناء
