@@ -2,10 +2,11 @@ import SwiftUI
 
 /// صفحتان: المسبحة، والإعدادات (اسحب لليسار).
 struct ContentView: View {
+    @State private var page = ProcessInfo.processInfo.arguments.contains("-storeSettings") ? 1 : 0
     var body: some View {
-        TabView {
-            CounterView()
-            SettingsView()
+        TabView(selection: $page) {
+            CounterView().tag(0)
+            SettingsView().tag(1)
         }
         .tabViewStyle(.page)
         .environment(\.layoutDirection, .rightToLeft)

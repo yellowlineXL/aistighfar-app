@@ -27,6 +27,14 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
 
     override init() {
         super.init()
+        // لقطات المتجر فقط: xcrun simctl launch ... -storeDemo
+        if ProcessInfo.processInfo.arguments.contains("-storeDemo") {
+            let d = WatchStore.d
+            d.set(WatchStore.today(), forKey: "phone_day")
+            d.set(67, forKey: "phone_count")
+            d.set(100, forKey: "goal")
+            d.set(33, forKey: "cycle")
+        }
         refresh()
         if WCSession.isSupported() {
             WCSession.default.delegate = self
