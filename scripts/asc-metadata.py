@@ -166,30 +166,38 @@ for k, loc in LOCALES.items():
 
 # ---------- screenshots ----------
 step("Screenshots")
-files = sorted(f for f in os.listdir(SHOTS) if f.startswith("iphone69-") and f.endswith(".png"))
+SETS = [("APP_IPHONE_67", "iphone69-"), ("APP_WATCH_ULTRA", "watchultra-"), ("APP_WATCH_SERIES_10", "watch10-")]
 targets = [l for l in ("ar-SA", primary) if l and l in vl]
 for loc in dict.fromkeys(targets):
     lid = vl[loc]["id"]
     sets = call("GET", f"/v1/appStoreVersionLocalizations/{lid}/appScreenshotSets")["data"]
-    sset = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == "APP_IPHONE_67"), None)
-    if not sset:
-        sset = call("POST", "/v1/appScreenshotSets", {"data": {"type": "appScreenshotSets",
-                    "attributes": {"screenshotDisplayType": "APP_IPHONE_67"},
-                    "relationships": {"appStoreVersionLocalization": rel("appStoreVersionLocalizations", lid)}}})["data"]
-    for old in call("GET", f"/v1/appScreenshotSets/{sset['id']}/appScreenshots")["data"]:
-        call("DELETE", f"/v1/appScreenshots/{old['id']}", soft=True)
-    for f in files:
-        data = open(os.path.join(SHOTS, f), "rb").read()
-        res = call("POST", "/v1/appScreenshots", {"data": {"type": "appScreenshots",
-                   "attributes": {"fileName": f, "fileSize": len(data)},
-                   "relationships": {"appScreenshotSet": rel("appScreenshotSets", sset["id"])}}})["data"]
-        for op in res["attributes"]["uploadOperations"]:
-            part = data[op["offset"]:op["offset"] + op["length"]]
-            h = {x["name"]: x["value"] for x in op.get("requestHeaders", [])}
-            requests.request(op["method"], op["url"], data=part, headers=h).raise_for_status()
-        call("PATCH", f"/v1/appScreenshots/{res['id']}", {"data": {"type": "appScreenshots", "id": res["id"],
-             "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
-        print(f"  {loc}: {f} uploaded")
+    for dtype, prefix in SETS:
+        files = sorted(f for f in os.listdir(SHOTS) if f.startswith(prefix) and f.endswith(".png"))
+        if not files:
+            continue
+        sset = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == dtype), None)
+        if not sset:
+            r = call("POST", "/v1/appScreenshotSets", {"data": {"type": "appScreenshotSets",
+                     "attributes": {"screenshotDisplayType": dtype},
+                     "relationships": {"appStoreVersionLocalization": rel("appStoreVersionLocalizations", lid)}}}, soft=True)
+            if not r:
+                print(f"  {loc}: {dtype} not accepted, skipped")
+                continue
+            sset = r["data"]
+        for old in call("GET", f"/v1/appScreenshotSets/{sset['id']}/appScreenshots")["data"]:
+            call("DELETE", f"/v1/appScreenshots/{old['id']}", soft=True)
+        for f in files:
+            data = open(os.path.join(SHOTS, f), "rb").read()
+            res = call("POST", "/v1/appScreenshots", {"data": {"type": "appScreenshots",
+                       "attributes": {"fileName": f, "fileSize": len(data)},
+                       "relationships": {"appScreenshotSet": rel("appScreenshotSets", sset["id"])}}})["data"]
+            for op in res["attributes"]["uploadOperations"]:
+                part = data[op["offset"]:op["offset"] + op["length"]]
+                h = {x["name"]: x["value"] for x in op.get("requestHeaders", [])}
+                requests.request(op["method"], op["url"], data=part, headers=h).raise_for_status()
+            call("PATCH", f"/v1/appScreenshots/{res['id']}", {"data": {"type": "appScreenshots", "id": res["id"],
+                 "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+            print(f"  {loc}: {dtype} {f} uploaded")
 
 # ---------- review details ----------
 REVIEW_NOTES = open(os.path.join(ROOT, "store-listing/app-review-notes.txt"), encoding="utf-8").read().strip()[:3990]
