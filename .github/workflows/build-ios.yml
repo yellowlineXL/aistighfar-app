@@ -131,7 +131,7 @@ jobs:
               <key>com.yellowline.tasbih</key><string>Tasbih AppStore App</string>
               <key>com.yellowline.tasbih.widget</key><string>Tasbih AppStore Widget</string>
               <key>com.yellowline.tasbih.watchkitapp</key><string>Tasbih AppStore Watch</string>
-              <key>com.yellowline.tasbih.watchkitapp.complication</key><string>Tasbih AppStore Complication</string>
+              <key>com.yellowline.tasbih.watchkitapp.widget</key><string>Tasbih AppStore Complication</string>
             </dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>uploadSymbols</key><true/>

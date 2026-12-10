@@ -8,7 +8,7 @@ project = Xcodeproj::Project.open(File.join(ROOT, 'App.xcodeproj'))
 app = project.targets.find { |t| t.name == 'App' } or abort 'App target missing'
 
 WATCH_ID = 'com.yellowline.tasbih.watchkitapp'
-COMPLICATION_ID = 'com.yellowline.tasbih.watchkitapp.complication'
+COMPLICATION_ID = 'com.yellowline.tasbih.watchkitapp.widget'
 TEAM = 'ZP6255LFDS'
 
 def group_for(project, name)

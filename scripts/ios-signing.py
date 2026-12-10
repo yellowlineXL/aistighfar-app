@@ -31,7 +31,7 @@ TARGETS = {
     "com.yellowline.tasbih": ("Tasbih App", "Tasbih AppStore App"),
     "com.yellowline.tasbih.widget": ("Tasbih Widget", "Tasbih AppStore Widget"),
     "com.yellowline.tasbih.watchkitapp": ("Tasbih Watch", "Tasbih AppStore Watch"),
-    "com.yellowline.tasbih.watchkitapp.complication": ("Tasbih Watch Complication", "Tasbih AppStore Complication"),
+    "com.yellowline.tasbih.watchkitapp.widget": ("Tasbih Watch Widget", "Tasbih AppStore Complication"),
 }
 TMP = os.environ.get("RUNNER_TEMP", "/tmp")
 STATE = os.path.join(TMP, "ios-signing.json")
