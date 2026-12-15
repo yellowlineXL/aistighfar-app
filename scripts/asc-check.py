@@ -31,3 +31,15 @@ for st in ["READY_FOR_REVIEW", "UNRESOLVED_ISSUES", "WAITING_FOR_REVIEW", "IN_RE
 b = g(f"/v1/appStoreVersions/{v['id']}/build")
 print("BUILD", json.dumps(b.get("data", {}).get("attributes", {}))[:400])
 print("PRIVACY? appDataUsages not in public API; check website.")
+battrs = b.get("data", {}).get("attributes", {})
+print("BUILD processing:", battrs.get("processingState"), "encryption:", battrs.get("usesNonExemptEncryption"))
+bid = b.get("data", {}).get("id")
+if bid and battrs.get("usesNonExemptEncryption") is None:
+    r = requests.patch(API + f"/v1/builds/{bid}", headers={"Authorization": "Bearer " + tok()},
+                       json={"data": {"type": "builds", "id": bid, "attributes": {"usesNonExemptEncryption": False}}})
+    print("SET encryption=false ->", r.status_code, r.text[:300])
+# full error text of a submit attempt
+sid = "06bd1f0d-f680-403c-ba93-2629622be982"
+r = requests.patch(API + f"/v1/reviewSubmissions/{sid}", headers={"Authorization": "Bearer " + tok()},
+                   json={"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
+print("RESUBMIT ->", r.status_code, r.text[:1500])
