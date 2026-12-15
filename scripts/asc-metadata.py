@@ -167,7 +167,7 @@ for k, loc in LOCALES.items():
 # ---------- screenshots ----------
 step("Screenshots")
 SETS = [("APP_IPHONE_67", "iphone69-"), ("APP_WATCH_ULTRA", "watchultra-"), ("APP_WATCH_SERIES_10", "watch10-")]
-targets = [l for l in ("ar-SA", primary) if l and l in vl]
+targets = [l for l in ("ar-SA", primary) if l and l in vl] if os.environ.get("MEDIA", "1") == "1" else []
 for loc in dict.fromkeys(targets):
     lid = vl[loc]["id"]
     sets = call("GET", f"/v1/appStoreVersionLocalizations/{lid}/appScreenshotSets")["data"]
@@ -216,7 +216,7 @@ print("  done")
 
 # ---------- review attachment: screen recording ----------
 REC = os.path.join(ROOT, "store-listing/app-review-recording.mp4")
-if os.path.exists(REC):
+if os.path.exists(REC) and os.environ.get("MEDIA", "1") == "1":
     step("Review screen recording")
     rd = call("GET", f"/v1/appStoreVersions/{VID}/appStoreReviewDetail", ok=(200, 404), soft=True)
     rdid = rd and rd.get("data") and rd["data"]["id"]
