@@ -214,6 +214,29 @@ else:
          "relationships": {"appStoreVersion": rel("appStoreVersions", VID)}}}, soft=True)
 print("  done")
 
+# ---------- review attachment: screen recording ----------
+REC = os.path.join(ROOT, "store-listing/app-review-recording.mp4")
+if os.path.exists(REC):
+    step("Review screen recording")
+    rd = call("GET", f"/v1/appStoreVersions/{VID}/appStoreReviewDetail", ok=(200, 404), soft=True)
+    rdid = rd and rd.get("data") and rd["data"]["id"]
+    if rdid:
+        for old in (call("GET", f"/v1/appStoreReviewDetails/{rdid}/appStoreReviewAttachments", soft=True) or {}).get("data", []):
+            call("DELETE", f"/v1/appStoreReviewAttachments/{old['id']}", soft=True)
+        data = open(REC, "rb").read()
+        res = call("POST", "/v1/appStoreReviewAttachments", {"data": {"type": "appStoreReviewAttachments",
+                   "attributes": {"fileName": "app-review-recording.mp4", "fileSize": len(data)},
+                   "relationships": {"appStoreReviewDetail": rel("appStoreReviewDetails", rdid)}}})["data"]
+        for op in res["attributes"]["uploadOperations"]:
+            part = data[op["offset"]:op["offset"] + op["length"]]
+            h = {x["name"]: x["value"] for x in op.get("requestHeaders", [])}
+            requests.request(op["method"], op["url"], data=part, headers=h).raise_for_status()
+        call("PATCH", f"/v1/appStoreReviewAttachments/{res['id']}", {"data": {"type": "appStoreReviewAttachments",
+             "id": res["id"], "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+        print(f"  uploaded {len(data)//1024} KB")
+    else:
+        print("  no review detail, skipped")
+
 # ---------- price: free ----------
 step("Price (free)")
 sched = call("GET", f"/v1/apps/{APP_ID}/appPriceSchedule/manualPrices?limit=1", ok=(200, 404), soft=True)

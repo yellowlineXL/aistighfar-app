@@ -1,4 +1,4 @@
-1. Screen recording: attached in App Review Information (recorded on a physical iPhone, latest iOS). It starts by launching the app and shows the typical flow: counting istighfar, setting the daily goal, statistics, reminder settings, and the home-screen widget.
+1. Screen recording: attached in App Review Information (recorded on a physical iPhone with build 1.0.15). Part 1 launches the app and shows the typical flow: counting istighfar, setting the daily goal, reminder settings, virtues, statistics and settings. Part 2 shows adding the home-screen widget from the widget gallery and counting by tapping the widget without opening the app.
 
 2. Purpose and audience: "Masbahat Al-Istighfar" is a free, ad-free charitable dhikr (remembrance) counter for Muslims. Users count "Astaghfirullah" and other common adhkar, set a daily goal, see their progress and streaks, and get local reminders at times they choose. It solves the problem of keeping a consistent daily dhikr habit without a physical tasbih. Audience: Muslim adults and teens worldwide; main language Arabic, with English, Indonesian, Turkish, Urdu, Bengali, Persian and Hausa.
 
