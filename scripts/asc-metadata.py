@@ -287,18 +287,30 @@ if avl and avl.get("data"):
 # ---------- optional submit ----------
 if os.environ.get("SUBMIT") == "1":
     step("Submit for review")
-    open_subs = call("GET", f"/v1/reviewSubmissions?filter[app]={APP_ID}&filter[state]=READY_FOR_REVIEW", soft=True)
-    if open_subs and open_subs.get("data"):
+    # مراجعة سابقة رُفضت/طُلبت فيها معلومات: نعيد إرسالها نفسها (النسخة مرتبطة بها)
+    unres = call("GET", f"/v1/reviewSubmissions?filter[app]={APP_ID}&filter[state]=UNRESOLVED_ISSUES", soft=True)
+    if unres and unres.get("data"):
+        sid = unres["data"][0]["id"]
+        call("PATCH", f"/v1/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid,
+             "attributes": {"submitted": True}}})
+        print(f"  resubmitted {sid}")
+        open_subs = None
+    else:
+        open_subs = call("GET", f"/v1/reviewSubmissions?filter[app]={APP_ID}&filter[state]=READY_FOR_REVIEW", soft=True)
+    if unres and unres.get("data"):
+        pass
+    elif open_subs and open_subs.get("data"):
         sub = open_subs["data"][0]
     else:
         sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
                    "attributes": {"platform": "IOS"}, "relationships": {"app": rel("apps", APP_ID)}}})["data"]
-    call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
-        "reviewSubmission": rel("reviewSubmissions", sub["id"]),
-        "appStoreVersion": rel("appStoreVersions", VID)}}})
-    call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
-         "attributes": {"submitted": True}}})
-    print("  submitted")
+    if not (unres and unres.get("data")):
+        call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+            "reviewSubmission": rel("reviewSubmissions", sub["id"]),
+            "appStoreVersion": rel("appStoreVersions", VID)}}})
+        call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
+             "attributes": {"submitted": True}}})
+        print("  submitted")
 
 print("\n==== Summary")
 print("Problems:" if problems else "No problems.")
