@@ -14,6 +14,7 @@ on:
       - 'scripts/asc-*.py'
       - '.github/workflows/store-*.yml'
       - '.github/workflows/build-ios.yml'
+      - '.github/workflows/*-screenshots.yml'
   workflow_dispatch:
 
 permissions:

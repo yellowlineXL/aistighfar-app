@@ -29,6 +29,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // لقطات المتجر فقط: am start ... --ez storeDemo true
+        if (getIntent().getBooleanExtra("storeDemo", false)) {
+            WatchStore.applyPhone(this, WatchStore.today(), 67, 0, 100, 33, null, null, null, null, null);
+        }
+        if (getIntent().getBooleanExtra("storeSettings", false)) {
+            startActivity(new Intent(this, SettingsActivity.class));
+        }
         view = new CounterView(this);
         view.setOnClickListener(v -> count(1));
         view.setOnLongClickListener(v -> {
