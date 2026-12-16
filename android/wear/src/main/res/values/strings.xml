@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مسبحة الاستغفار</string>
+    <string name="complication_name">تقدّم الاستغفار</string>
+    <string name="default_text">أستغفر الله</string>
+    <string name="left">باقي</string>
+    <string name="done">تم الهدف</string>
+    <string name="tap">اضغط للاستغفار</string>
+    <string name="settings">الإعدادات</string>
+    <string name="hands_free">التسبيح بدون نظر</string>
+    <string name="hands_free_desc">عند التفعيل: كل دورة لإطار الساعة أو التاج تُحسب تسبيحة. اتركه مطفأ إذا تتحرك كثيراً.</string>
+    <string name="hint_settings">اضغط مطولاً للإعدادات</string>
+    <string name="today">اليوم</string>
+</resources>

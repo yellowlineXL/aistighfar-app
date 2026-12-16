@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Istighfar Tasbih</string>
+    <string name="complication_name">Istighfar progress</string>
+    <string name="default_text">Astaghfirullah</string>
+    <string name="left">left</string>
+    <string name="done">Goal reached</string>
+    <string name="tap">Tap to count</string>
+    <string name="settings">Settings</string>
+    <string name="hands_free">Hands-free counting</string>
+    <string name="hands_free_desc">When on, each click of the bezel or crown counts once. Keep it off if you move a lot.</string>
+    <string name="hint_settings">Long-press for settings</string>
+    <string name="today">Today</string>
+</resources>

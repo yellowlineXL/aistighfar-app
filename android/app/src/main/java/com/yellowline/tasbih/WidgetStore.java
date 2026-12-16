@@ -60,6 +60,17 @@ final class WidgetStore {
         return total(c);
     }
 
+    /** يضيف تسبيحات من الساعة ليوم معيّن (تُعامل مثل ضغطات الويدجت). */
+    static synchronized void add(Context c, String day, int n) {
+        if (n <= 0) return;
+        SharedPreferences p = prefs(c);
+        JSONObject pend = pending(p);
+        try {
+            pend.put(day, pend.optInt(day, 0) + n);
+        } catch (Exception ignored) {}
+        p.edit().putString("pending", pend.toString()).commit();
+    }
+
     /** يعيد ضغطات الويدجت غير المستلمة ويمسحها (يستدعيه التطبيق). */
     static synchronized JSONObject drain(Context c) {
         SharedPreferences p = prefs(c);

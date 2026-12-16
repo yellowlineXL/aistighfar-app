@@ -19,6 +19,23 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "TasbihWidget")
 public class TasbihWidgetPlugin extends Plugin {
 
+    private static TasbihWidgetPlugin active;
+
+    @Override
+    public void load() {
+        active = this;
+    }
+
+    /** وصلت تسبيحات من الساعة: نطلب من الواجهة تحديث العدد. */
+    static void notifyExternal() {
+        TasbihWidgetPlugin p = active;
+        if (p != null) {
+            try {
+                p.notifyListeners("external", new JSObject());
+            } catch (Exception ignored) {}
+        }
+    }
+
     /** يسحب ضغطات الويدجت غير المستلمة: { counts: { "YYYY-MM-DD": n } } */
     @PluginMethod
     public void drain(PluginCall call) {
@@ -52,6 +69,7 @@ public class TasbihWidgetPlugin extends Plugin {
             call.getString("labelTap")
         );
         TasbihWidget.refreshAll(getContext());
+        WearSync.push(getContext());
         call.resolve();
     }
 

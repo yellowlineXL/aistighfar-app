@@ -85,6 +85,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../tasbih-${VERSION_NAME}-test.apk
+          cp wear/build/outputs/apk/debug/wear-debug.apk ../tasbih-${VERSION_NAME}-watch-test.apk
 
       - name: Build signed release (for Google Play)
         if: env.HAS_KEYSTORE == 'true'
@@ -99,6 +100,8 @@ jobs:
           ./gradlew bundleRelease assembleRelease --no-daemon
           cp app/build/outputs/bundle/release/app-release.aab ../tasbih-${VERSION_NAME}-googleplay.aab
           cp app/build/outputs/apk/release/app-release.apk ../tasbih-${VERSION_NAME}.apk
+          cp wear/build/outputs/bundle/release/wear-release.aab ../tasbih-${VERSION_NAME}-watch-googleplay.aab
+          cp wear/build/outputs/apk/release/wear-release.apk ../tasbih-${VERSION_NAME}-watch.apk
           rm -f "$KEYSTORE_FILE"
 
       - name: Keep the generated sound

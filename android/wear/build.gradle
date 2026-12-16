@@ -1,0 +1,50 @@
+apply plugin: 'com.android.application'
+
+// تطبيق ساعة Wear OS (سامسونج جالكسي ووتش، بكسل ووتش وغيرها) — مرتبط بتطبيق الجوال
+android {
+    namespace = "com.yellowline.tasbih.wear"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        // نفس معرّف تطبيق الجوال (شرط للمزامنة وللنشر في نفس صفحة المتجر)
+        applicationId "com.yellowline.tasbih"
+        minSdkVersion 30
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // رقم إصدار الساعة مختلف عن الجوال (شرط Google Play)
+        versionCode(1000000 + (System.getenv("VERSION_CODE") ?: "1").toInteger())
+        versionName(System.getenv("VERSION_NAME") ?: "1.0.0")
+    }
+    def keystoreFile = System.getenv("KEYSTORE_FILE")
+    signingConfigs {
+        testing {
+            storeFile file("../app/test-signing.p12")
+            storePassword "testkey123"
+            keyAlias "test"
+            keyPassword "testkey123"
+        }
+        release {
+            if (keystoreFile && file(keystoreFile).exists()) {
+                storeFile file(keystoreFile)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.testing }
+        release {
+            if (keystoreFile && file(keystoreFile).exists()) signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "com.google.android.gms:play-services-wearable:19.0.0"
+    implementation "androidx.wear.watchface:watchface-complications-data-source:1.2.1"
+    implementation "androidx.core:core:$androidxCoreVersion"
+}

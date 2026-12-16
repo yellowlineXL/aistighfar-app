@@ -38,6 +38,16 @@
                 android:resource="@xml/tasbih_widget_info" />
         </receiver>
 
+        <!-- مزامنة ساعة Wear OS -->
+        <service
+            android:name=".WearSync"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/tasbih/watch" />
+            </intent-filter>
+        </service>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
