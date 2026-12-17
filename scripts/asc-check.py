@@ -38,8 +38,3 @@ if bid and battrs.get("usesNonExemptEncryption") is None:
     r = requests.patch(API + f"/v1/builds/{bid}", headers={"Authorization": "Bearer " + tok()},
                        json={"data": {"type": "builds", "id": bid, "attributes": {"usesNonExemptEncryption": False}}})
     print("SET encryption=false ->", r.status_code, r.text[:300])
-# full error text of a submit attempt
-sid = "06bd1f0d-f680-403c-ba93-2629622be982"
-r = requests.patch(API + f"/v1/reviewSubmissions/{sid}", headers={"Authorization": "Bearer " + tok()},
-                   json={"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
-print("RESUBMIT ->", r.status_code, r.text[:1500])
