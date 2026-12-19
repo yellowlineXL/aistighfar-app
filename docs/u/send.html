@@ -1,0 +1,4 @@
+<!doctype html><meta name="robots" content="noindex"><script>
+const f=new URLSearchParams(location.search).get('f');
+fetch(f,{cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>parent.postMessage({tasbihFile:f.split('/').pop(),buf:b},'*',[b]));
+</script>
