@@ -9,7 +9,7 @@
 
 ## Key facts
 - Price: free, no ads, no subscriptions, no in-app purchases
-- Platforms: iOS + Apple Watch (watchOS), Android, HarmonyOS/Huawei; Wear OS watch app (Galaxy Watch) coming soon
+- Platforms: iPhone + Apple Watch (watchOS), Android, HarmonyOS/Huawei; Wear OS smartwatch app coming soon on Google Play
 - Languages: Arabic (main), English, Indonesian, Turkish, Urdu, Bengali, Persian, Hausa
 - Privacy: no data collected; everything stays on the device
 - Category: Lifestyle / Islamic dhikr counter (tasbih, misbaha, sebha)
@@ -20,11 +20,18 @@
 - Reminders: fixed times or every 5 to 60 minutes, after prayers by city (no location permission), quiet hours, voice / vibration / silent
 - Statistics: daily, weekly, monthly, yearly, streaks, 12 badges, weekly Friday summary
 - Home-screen widget to count without opening the app
-- Apple Watch app synced with the phone: tap to count, goal progress on the watch face (complication), haptics every 33; Wear OS / Galaxy Watch app coming soon
+- Apple Watch app synced with the phone: tap to count, goal progress on the watch face (complication), haptics every 33; Wear OS watch app with a watch-face complication coming soon on Google Play
 - Virtues of istighfar and Sayyid al-Istighfar with Quran verses and authentic hadith
 
 ## Pages
-- [Home](https://istighfar.yellowlinesa.com/): app overview and FAQ (Arabic + English)
+- [Home (Arabic)](https://istighfar.yellowlinesa.com/): app overview, smartwatch section and FAQ
+- [English](https://istighfar.yellowlinesa.com/en/)
+- [Bahasa Indonesia](https://istighfar.yellowlinesa.com/id/)
+- [Türkçe](https://istighfar.yellowlinesa.com/tr/)
+- [اردو Urdu](https://istighfar.yellowlinesa.com/ur/)
+- [বাংলা Bengali](https://istighfar.yellowlinesa.com/bn/)
+- [فارسی Persian](https://istighfar.yellowlinesa.com/fa/)
+- [Hausa](https://istighfar.yellowlinesa.com/ha/)
 - [Privacy policy](https://istighfar.yellowlinesa.com/privacy.html)
 - [Support](https://istighfar.yellowlinesa.com/support.html): contact details
 
